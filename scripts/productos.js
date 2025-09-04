@@ -1,6 +1,4 @@
-// ==========================
 // MOSTRAR PRODUCTOS EN productos.html
-// ==========================
 const contenedorProductos = document.getElementById("contenedorProductos");
 
 if (contenedorProductos) {
@@ -8,7 +6,7 @@ if (contenedorProductos) {
         .then(res => res.json())
         .then(productos => {
             productos.forEach(prod => {
-                // Crear tarjeta de producto
+                // Tarjeta de producto
                 const div = document.createElement("div");
                 div.classList.add("card", "m-3", "p-2");
                 div.style.width = "18rem";
@@ -25,7 +23,7 @@ if (contenedorProductos) {
                 contenedorProductos.appendChild(div);
             });
 
-            // Agregar eventos a botones
+            // Botones
             document.querySelectorAll(".btn-primary").forEach(boton => {
                 boton.addEventListener("click", (e) => {
                     const id = e.target.getAttribute("data-id");
@@ -35,9 +33,7 @@ if (contenedorProductos) {
         });
 }
 
-// ==========================
 // AGREGAR AL CARRITO
-// ==========================
 function agregarAlCarrito(id, productos) {
     let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
     const producto = productos.find(p => p.id == id);
@@ -54,9 +50,7 @@ function agregarAlCarrito(id, productos) {
 });
 }
 
-// ==========================
 // MOSTRAR CARRITO EN carrito.html
-// ==========================
 const carritoLista = document.getElementById("carrito-lista");
 const totalElemento = document.getElementById("total");
 
@@ -64,11 +58,9 @@ if (carritoLista && totalElemento) {
     renderizarCarrito();
 }
 
-// ==========================
 // FUNCIONES DEL CARRITO
-// ==========================
 function renderizarCarrito() {
-    carritoLista.innerHTML = ""; // limpia la lista
+    carritoLista.innerHTML = ""; 
     const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
     carrito.forEach(prod => {
@@ -101,6 +93,6 @@ function eliminarDelCarrito(id) {
     let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
     carrito = carrito.filter(prod => prod.id != id);
     localStorage.setItem("carrito", JSON.stringify(carrito));
-    renderizarCarrito(); // vuelve a dibujar sin recargar
+    renderizarCarrito();
 }
 

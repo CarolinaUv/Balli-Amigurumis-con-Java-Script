@@ -11,9 +11,9 @@ formRegistro.addEventListener("submit", (e) => {
         return;
     }
 
-    // Guardamos el usuario en localStorage
+    // Guardar el usuario en localStorage
     localStorage.setItem("usuario", JSON.stringify({ username, password }));
 
     alert("¡Registro exitoso! Ahora podés iniciar sesión.");
-    window.location.href = "../pag/login.html"; // Redirige al login
+    window.location.href = "../pag/login.html";
 });

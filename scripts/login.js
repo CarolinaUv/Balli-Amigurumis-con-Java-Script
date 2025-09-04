@@ -11,12 +11,11 @@ formLogin.addEventListener("submit", (e) => {
         return;
     }
 
-    // Traemos el usuario guardado
     const usuarioGuardado = JSON.parse(localStorage.getItem("usuario"));
 
     if (usuarioGuardado && username === usuarioGuardado.username && password === usuarioGuardado.password) {
         alert("¡Login exitoso!");
-        window.location.href = "../pag/productos.html"; // Redirige después de loguear
+        window.location.href = "../pag/productos.html";
     } else {
         alert("Usuario o contraseña incorrectos");
     }
